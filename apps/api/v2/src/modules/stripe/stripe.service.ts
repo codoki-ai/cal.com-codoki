@@ -261,4 +261,12 @@ export class StripeService {
   async getSubscription(subscriptionId: string) {
     return await this.stripe.subscriptions.retrieve(subscriptionId);
   }
+
+  async validateCustomerOrCreateDefault(customer: string | null) {
+    if (!customer) {
+      return "cus_default_placeholder";
+    }
+    const retrievedCustomer = await this.stripe.customers.retrieve(customer);
+    return retrievedCustomer.id;
+  }
 }

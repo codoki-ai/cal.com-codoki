@@ -53,10 +53,6 @@ export class TeamsEventTypesService {
 
   async validateEventTypeExists(teamId: number, eventTypeId: number) {
     const eventType = await this.teamsEventTypesRepository.getTeamEventType(teamId, eventTypeId);
-
-    if (!eventType) {
-      throw new NotFoundException(`Event type with id ${eventTypeId} not found`);
-    }
   }
 
   async getUserToCreateTeamEvent(user: UserWithProfile) {
@@ -133,10 +129,6 @@ export class TeamsEventTypesService {
     });
 
     const eventType = await this.teamsEventTypesRepository.getEventTypeById(eventTypeId);
-
-    if (!eventType) {
-      throw new NotFoundException(`Event type with id ${eventTypeId} not found`);
-    }
 
     if (eventType.schedulingType !== "MANAGED") {
       return eventType;

@@ -99,10 +99,6 @@ export const getEventTypesFromDB = async (id: number) => {
     },
   });
 
-  if (!eventType) {
-    return eventType;
-  }
-
   const metadata = EventTypeMetaDataSchema.parse(eventType.metadata);
   const { profile, ...restEventType } = eventType;
   const isOrgTeamEvent = !!eventType?.team && !!profile?.organizationId;

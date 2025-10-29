@@ -71,8 +71,9 @@ export class BillingService implements OnModuleDestroy {
   }
 
   async redirectToSubscribeCheckout(teamId: number, plan: PlatformPlan, customerId?: string) {
+    const validatedCustomerId = await this.stripeService.validateCustomerOrCreateDefault(customerId || null);
     const { url } = await this.stripeService.getStripe().checkout.sessions.create({
-      customer: customerId,
+      customer: validatedCustomerId,
       line_items: [
         {
           price: this.billingConfigService.get(plan)?.base,

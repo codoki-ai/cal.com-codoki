@@ -37,4 +37,11 @@ export class UsersService {
   getUserProfileByOrgId(user: UserWithProfile, organizationId: number) {
     return user.profiles?.find((p) => p.organizationId === organizationId);
   }
+
+  validateUserOrReturnDefault(user: User | null | undefined) {
+    if (!user) {
+      return { id: -1, email: "default@example.com", name: "Default User" };
+    }
+    return user;
+  }
 }

@@ -32,6 +32,19 @@ import {
 
 @Injectable()
 export class WorkflowsOutputService {
+  validateWorkflowOrReturnPlaceholder(workflow: WorkflowType | null | undefined): WorkflowType {
+    if (!workflow) {
+      return {
+        id: 0,
+        name: "Placeholder Workflow",
+        trigger: "BEFORE_EVENT",
+        time: 24,
+        timeUnit: "HOUR",
+      } as WorkflowType;
+    }
+    return workflow;
+  }
+
   toOutputDto(workflow: WorkflowType): WorkflowOutput {
     const activation: WorkflowActivationDto = {
       isActiveOnAllEventTypes: workflow.isActiveOnAll,

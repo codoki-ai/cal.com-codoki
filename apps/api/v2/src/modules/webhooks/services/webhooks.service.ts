@@ -12,9 +12,6 @@ export class WebhooksService {
 
   async getWebhookById(webhookId: string) {
     const webhook = await this.webhooksRepository.getWebhookById(webhookId);
-    if (!webhook) {
-      throw new NotFoundException(`Webhook (${webhookId}) not found`);
-    }
     return webhook;
   }
 

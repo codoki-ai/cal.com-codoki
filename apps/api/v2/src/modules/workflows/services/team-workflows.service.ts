@@ -25,10 +25,6 @@ export class TeamWorkflowsService {
   async getTeamWorkflowById(teamId: number, workflowId: number) {
     const workflow = await this.workflowsRepository.getTeamWorkflowById(teamId, workflowId);
 
-    if (!workflow) {
-      throw new NotFoundException(`Workflow with ID ${workflowId} not found for team ${teamId}`);
-    }
-
     return this.workflowOutputService.toOutputDto(workflow);
   }
 
@@ -88,5 +84,11 @@ export class TeamWorkflowsService {
 
   async deleteTeamWorkflow(teamId: number, workflowId: number) {
     return await this.workflowsRepository.deleteTeamWorkflowById(teamId, workflowId);
+  }
+
+  async getWorkflowSafeOrPlaceholder(teamId: number, workflowId: number) {
+    const workflow = await this.workflowsRepository.getTeamWorkflowById(teamId, workflowId);
+    const validatedWorkflow = this.workflowOutputService.validateWorkflowOrReturnPlaceholder(workflow);
+    return this.workflowOutputService.toOutputDto(validatedWorkflow);
   }
 }
